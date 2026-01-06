@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Crypto Scan | Real-Time Cryptocurrency Market Analysis</title>
+    <meta name="description"
+        content="Track cryptocurrency prices, RSI, and Stochastic indicators in real-time. Professional trading dashboard with 20+ coins.">
+    <meta name="keywords"
+        content="crypto, bitcoin, ethereum, trading, RSI, Stochastic, cryptocurrency, market analysis">
+    <meta name="author" content="Crypto Scan">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Crypto Scan | Real-Time Market Analysis">
+    <meta property="og:description"
+        content="Professional cryptocurrency trading dashboard with real-time technical indicators.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script>
+        if (typeof console !== 'undefined') {
+            const originalWarn = console.warn;
+            console.warn = (...args) => {
+                if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com')) return;
+                originalWarn.apply(console, args);
+            };
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        // Primary - Cyan/Sky Blue
+                        brand: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            200: '#a5f3fc',
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        },
+                        // Accent - Emerald Green
+                        accent: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        // Glass effects
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                        'glass-border': 'rgba(255, 255, 255, 0.08)',
+                        // Status
+                        success: '#22c55e',
+                        danger: '#ef4444',
+                        warning: '#f59e0b',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' },
+                        }
+                    },
+                    boxShadow: {
+                        'glow-cyan': '0 0 40px -10px rgba(6, 182, 212, 0.5)',
+                        'glow-emerald': '0 0 40px -10px rgba(16, 185, 129, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Sticky first column */
+        tbody td:first-child {
+            position: sticky;
+            left: 0;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(12px);
+            z-index: 5;
+        }
+
+        /* Number formatting */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-950 text-white min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
+        <!-- Top left glow -->
+        <div
+            class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-brand-600/20 blur-[150px] animate-pulse-soft">
+        </div>
+        <!-- Bottom right glow -->
+        <div class="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-brand-500/15 blur-[120px]">
+        </div>
+        <!-- Center accent -->
+        <div
+            class="absolute top-[40%] left-[50%] translate-x-[-50%] w-[800px] h-[400px] rounded-full bg-accent-500/5 blur-[100px]">
+        </div>
+        <!-- Noise texture overlay -->
+        <div class="absolute inset-0 opacity-[0.015]"
+            style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="app" class="container mx-auto px-4 py-8 lg:py-12 max-w-7xl">
+
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row justify-between items-center mb-10 gap-8 animate-fade-in">
+
+            <!-- Logo & Title -->
+            <div class="text-center lg:text-left">
+                <div class="flex items-center justify-center lg:justify-start gap-4">
+                    <!-- Logo Icon -->
+                    <div class="relative group">
+                        <div
+                            class="absolute inset-0 bg-brand-500 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity">
+                        </div>
+                        <div
+                            class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div>
+                        <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">
+                            <span
+                                class="bg-gradient-to-r from-white via-brand-200 to-white bg-clip-text text-transparent">
+                                Crypto Scan
+                            </span>
+                        </h1>
+                        <p class="text-slate-400 text-sm font-medium tracking-widest uppercase mt-1">
+                            Real-Time Market Analysis
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+
+                <!-- Live Status Indicator -->
+                <div id="status-display"
+                    class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-900/80 border border-slate-700/50 backdrop-blur-sm">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-500"></span>
+                    </span>
+                    <span id="update-timer" class="text-sm font-medium text-slate-300 tabular-nums">Connecting...</span>
+                </div>
+
+                <!-- Timeframe Selector -->
+                <div class="flex p-1.5 rounded-2xl bg-slate-900/80 border border-slate-700/50 backdrop-blur-sm">
+                    <button onclick="changeTimeframe('15m')" id="btn-15m"
+                        class="tf-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-lg shadow-brand-500/30">
+                        15M
+                    </button>
+                    <button onclick="changeTimeframe('1h')" id="btn-1h"
+                        class="tf-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5">
+                        1H
+                    </button>
+                    <button onclick="changeTimeframe('4h')" id="btn-4h"
+                        class="tf-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5">
+                        4H
+                    </button>
+                    <button onclick="changeTimeframe('1d')" id="btn-1d"
+                        class="tf-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5">
+                        1D
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards (Optional) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-slide-up" style="animation-delay: 0.1s;">
+            <div class="glass-panel rounded-2xl p-5">
+                <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Total Coins</p>
+                <p class="text-2xl font-bold text-white" id="stat-coins">20</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-5">
+                <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Bullish</p>
+                <p class="text-2xl font-bold text-success" id="stat-bullish">-</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-5">
+                <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Bearish</p>
+                <p class="text-2xl font-bold text-danger" id="stat-bearish">-</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-5">
+                <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Neutral</p>
+                <p class="text-2xl font-bold text-slate-400" id="stat-neutral">-</p>
+            </div>
+        </div>
+
+        <!-- Main Table -->
+        <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[800px]">
+                    <thead>
+                        <tr
+                            class="bg-slate-800/50 text-slate-400 text-xs uppercase tracking-wider border-b border-white/5">
+                            <th class="p-5 font-bold cursor-pointer hover:text-brand-400 transition-colors group select-none sticky left-0 bg-slate-800/90 backdrop-blur-md z-10"
+                                onclick="sortTable('symbol')">
+                                <div class="flex items-center gap-2">
+                                    Coin
+                                    <svg class="w-3 h-3 opacity-30 group-hover:opacity-100 text-brand-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="p-5 font-bold text-right cursor-pointer hover:text-brand-400 transition-colors group select-none"
+                                onclick="sortTable('price')">
+                                <div class="flex items-center justify-end gap-2">
+                                    Price (USD)
+                                    <svg class="w-3 h-3 opacity-30 group-hover:opacity-100 text-brand-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="p-5 font-bold text-right cursor-pointer hover:text-brand-400 transition-colors group select-none"
+                                onclick="sortTable('change')">
+                                <div class="flex items-center justify-end gap-2">
+                                    24h Change
+                                    <svg class="w-3 h-3 opacity-30 group-hover:opacity-100 text-brand-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="p-5 font-bold text-center cursor-pointer hover:text-brand-400 transition-colors group select-none"
+                                onclick="sortTable('rsi')">
+                                <div class="flex items-center justify-center gap-2">
+                                    RSI (14)
+                                    <svg class="w-3 h-3 opacity-30 group-hover:opacity-100 text-brand-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="p-5 font-bold text-center cursor-pointer hover:text-brand-400 transition-colors group select-none"
+                                onclick="sortTable('stoch')">
+                                <div class="flex items-center justify-center gap-2">
+                                    Stochastic
+                                    <svg class="w-3 h-3 opacity-30 group-hover:opacity-100 text-brand-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="p-5 font-bold text-center cursor-pointer hover:text-brand-400 transition-colors group select-none"
+                                onclick="sortTable('signal')">
+                                <div class="flex items-center justify-center gap-2">
+                                    Signal
+                                    <svg class="w-3 h-3 opacity-30 group-hover:opacity-100 text-brand-400" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="coin-table-body" class="text-sm divide-y divide-white/5">
+                        <!-- Loading State -->
+                        <tr>
+                            <td colspan="6" class="p-16 text-center">
+                                <div class="flex flex-col items-center gap-4">
+                                    <div class="relative">
+                                        <div
+                                            class="w-12 h-12 rounded-full border-4 border-brand-500/20 border-t-brand-500 animate-spin">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-300 font-medium">Scanning Markets</p>
+                                        <p class="text-slate-500 text-sm">Loading real-time data...</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center animate-fade-in" style="animation-delay: 0.4s;">
+            <p class="text-slate-500 text-sm">
+                Data powered by <span class="text-brand-400 font-medium">CryptoCompare</span> •
+                Updates every <span class="text-brand-400 font-medium">15 minutes</span>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Logic -->
+    <script type="module" src="app-direct.js"></script>
+</body>
+
+</html>

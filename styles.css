@@ -1,0 +1,288 @@
+/* =========================================
+   Crypto Scan - Premium Dark Theme
+   Colors: Cyan/Blue accent, NO purple
+   ========================================= */
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   Timeframe Button - Active State
+   Using Cyan instead of purple
+   ========================================= */
+.tf-btn.active {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: white;
+    box-shadow: 0 4px 20px 0 rgba(14, 165, 233, 0.4);
+}
+
+.tf-btn:not(.active):hover {
+    background: rgba(14, 165, 233, 0.15);
+    color: #38bdf8;
+}
+
+/* =========================================
+   Table Styles
+   ========================================= */
+tr {
+    transition: all 0.2s ease;
+}
+
+tr:hover td {
+    background: rgba(14, 165, 233, 0.05);
+}
+
+/* First column sticky background on hover */
+tr:hover td:first-child {
+    background: rgba(30, 41, 59, 0.98) !important;
+}
+
+/* =========================================
+   RSI Indicators - Color coded
+   ========================================= */
+.rsi-oversold {
+    color: #22c55e;
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+.rsi-overbought {
+    color: #ef4444;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.rsi-neutral {
+    color: #94a3b8;
+}
+
+/* =========================================
+   Price Change Colors
+   ========================================= */
+.change-positive {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.change-negative {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* =========================================
+   Stochastic Progress Bar
+   ========================================= */
+.stoch-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    width: 60px;
+}
+
+.stoch-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease, background 0.3s ease;
+}
+
+.stoch-fill.oversold {
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.stoch-fill.overbought {
+    background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+.stoch-fill.neutral {
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+/* =========================================
+   Animations
+   ========================================= */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.row-anim {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(14, 165, 233, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+    }
+}
+
+.pulse-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+/* =========================================
+   Coin Symbol Badge
+   ========================================= */
+.coin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.coin-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0ea5e9;
+    border: 1px solid rgba(14, 165, 233, 0.2);
+}
+
+/* =========================================
+   Loading Skeleton
+   ========================================= */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.05) 25%,
+            rgba(255, 255, 255, 0.1) 50%,
+            rgba(255, 255, 255, 0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+
+/* =========================================
+   Data Unavailable State
+   ========================================= */
+.no-data {
+    color: #64748b;
+    font-style: italic;
+    font-size: 12px;
+}
+
+/* =========================================
+   Tooltip Styles
+   ========================================= */
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 100;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 8px);
+}
+
+/* =========================================
+   Mobile Optimizations
+   ========================================= */
+@media (max-width: 768px) {
+    .coin-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 10px;
+    }
+
+    .stoch-bar {
+        width: 40px;
+    }
+
+    th,
+    td {
+        padding: 12px 8px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* =========================================
+   Glass Panel Enhancement
+   ========================================= */
+.glass-panel {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   Header Glow Effect
+   ========================================= */
+.header-glow {
+    position: relative;
+}
+
+.header-glow::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center,
+            rgba(14, 165, 233, 0.1) 0%,
+            transparent 50%);
+    pointer-events: none;
+}

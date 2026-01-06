@@ -1,0 +1,39 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  # Include Netlify Blobs
+  included_files = ["node_modules/@netlify/blobs/**"]
+
+# Scheduled function for data updates
+[functions.update-data]
+  schedule = "*/15 * * * *"
+
+# Redirect /api/data to get-data function
+[[redirects]]
+  from = "/api/data"
+  to = "/.netlify/functions/get-data"
+  status = 200
+
+# SPA fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Cache static assets
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/app-direct.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
